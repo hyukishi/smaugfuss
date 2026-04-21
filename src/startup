@@ -1,0 +1,40 @@
+#!/bin/sh
+
+port="${1:-4020}"
+
+cd "$(dirname "$0")/../area" || exit 1
+
+ulimit -c unlimited 2>/dev/null || true
+ulimit -s unlimited 2>/dev/null || true
+[ -e shutdown.txt ] && rm -f shutdown.txt
+
+while :; do
+    index=1000
+    while [ -e "../log/${index}.log" ]; do
+        index=$((index + 1))
+    done
+    logfile="../log/${index}.log"
+
+    date >"$logfile"
+    date >../area/boot.txt
+
+    if command -v ss >/dev/null 2>&1; then
+        if ss -ltn "( sport = :$port )" | grep -q ":$port"; then
+            echo "Port $port is already in use."
+            exit 0
+        fi
+    elif command -v netstat >/dev/null 2>&1; then
+        if netstat -an 2>/dev/null | grep -q "[\.\:]$port[[:space:]].*LISTEN"; then
+            echo "Port $port is already in use."
+            exit 0
+        fi
+    fi
+
+    ../src/smaug "$port" >>"$logfile" 2>&1
+
+    if [ -e shutdown.txt ]; then
+        rm -f shutdown.txt
+        exit 0
+    fi
+    sleep 5
+done

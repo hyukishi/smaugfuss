@@ -1,0 +1,57 @@
+#CELL		  0 0
+Climate     3
+Hemisphere  1
+State       74 46 55 43 71 31 -41 1
+End
+
+#CELL		  1 0
+Climate     7
+Hemisphere  1
+State       4 45 25 1 100 3 -35 -1
+End
+
+#CELL		  2 0
+Climate     0
+Hemisphere  1
+State       54 67 58 91 56 60 39 -27
+End
+
+#CELL		  0 1
+Climate     9
+Hemisphere  0
+State       77 55 30 66 81 34 11 31
+End
+
+#CELL		  1 1
+Climate     9
+Hemisphere  1
+State       68 0 36 52 83 23 5 -80
+End
+
+#CELL		  2 1
+Climate     7
+Hemisphere  1
+State       12 54 17 12 100 17 -37 12
+End
+
+#CELL		  0 2
+Climate     2
+Hemisphere  1
+State       7 32 18 12 100 68 12 -47
+End
+
+#CELL		  1 2
+Climate     3
+Hemisphere  0
+State       19 47 12 16 100 63 -9 -4
+End
+
+#CELL		  2 2
+Climate     3
+Hemisphere  0
+State       8 69 19 21 100 66 -28 12
+End
+
+
+#END
+

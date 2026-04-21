@@ -1,0 +1,11 @@
+src/o/
+src/*.o
+src/dependencies.d
+src/smaug
+src/resolver
+obj/Debug/
+bin/Debug/
+
+*.log
+*.core
+core
